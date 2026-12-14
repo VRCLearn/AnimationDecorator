@@ -28,7 +28,6 @@ namespace VRCLearn.AnimationDecorator.Editor
         {
             { "Language", new[] { "言語", "언어", "語言", "语言" } },
             { "Restore Defaults", new[] { "既定に戻す", "기본값 복원", "恢復預設", "恢复默认" } },
-            { "Reset shared language to Auto", new[] { "共通の言語設定を自動に戻しますか？", "공유 언어를 자동으로 되돌리시겠습니까?", "將共用語言恢復為自動偵測？", "将共享语言恢复为自动检测？" } },
             { "No settings to reset", new[] { "リセットできる設定はありません", "초기화할 설정이 없습니다", "沒有可重設的設定", "暂无可重置的设置" } },
             { "Restore Default Settings", new[] { "既定の設定に戻す", "기본 설정 복원", "恢復預設設定", "恢复默认设置" } },
             { "Restore", new[] { "元に戻す", "복원", "恢復", "恢复" } },

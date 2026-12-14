@@ -8,7 +8,7 @@ namespace VRCLearn.AnimationDecorator.Editor
     {
         private const string Path = "UnityDecorator/AnimationDecorator";
 
-        [MenuItem("Tools/UnityDecorator/AnimationDecorator/Settings", false, 70)]
+        [MenuItem("Tools/UnityDecorator/AnimationDecorator/Settings", false, 10)]
         private static void Open() => SettingsService.OpenUserPreferences(Path);
 
         [SettingsProvider]
