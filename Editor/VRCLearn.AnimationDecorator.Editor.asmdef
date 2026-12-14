@@ -1,0 +1,6 @@
+{
+    "name": "VRCLearn.AnimationDecorator.Editor",
+    "rootNamespace": "VRCLearn.AnimationDecorator.Editor",
+    "includePlatforms": ["Editor"],
+    "references": []
+}

@@ -1,0 +1,20 @@
+{
+    "name": "com.vrclearn.animationdecorator",
+    "displayName": "AnimationDecorator",
+    "version": "0.1.0",
+    "unity": "2022.3",
+    "description": "Editor-only foundation for Unity Animation window tools.",
+    "keywords": [
+        "editor",
+        "animation",
+        "unitydecorator"
+    ],
+    "license": "MIT OR Apache-2.0",
+    "author": {
+        "name": "VRCLearn",
+        "url": "https://github.com/VRCLearn",
+        "email": "vpm@vrclearn.com"
+    },
+    "dependencies": {},
+    "vpmDependencies": {}
+}
