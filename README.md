@@ -4,6 +4,8 @@ Editor-only foundation for Unity Animation window tools. Requires Unity 2022.3 o
 
 ## Install locally
 
+The VPM manifest requires VRCIcons 1.0.0 or later. Local installation through Unity Package Manager works without it.
+
 In Unity Package Manager choose **Add package from disk** and select this repository’s `package.json`.
 
 Open **Tools → UnityDecorator → AnimationDecorator → Settings** or select **UnityDecorator → AnimationDecorator** in Preferences. Select **UnityDecorator** to change the shared language and navigate between installed tools.

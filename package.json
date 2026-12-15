@@ -16,5 +16,7 @@
         "email": "vpm@vrclearn.com"
     },
     "dependencies": {},
-    "vpmDependencies": {}
+    "vpmDependencies": {
+        "com.vrclearn.vrcicons": ">=1.0.0"
+    }
 }
