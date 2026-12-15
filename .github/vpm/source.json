@@ -20,5 +20,22 @@
     "githubRepos": [
         "VRCLearn/AnimationDecorator",
         "VRCLearn/VRCIcons"
-    ]
+    ],
+    "localizations": {
+        "zh-CN": {
+            "description": "为 Unity 动画窗口工具提供编辑器基础框架。"
+        },
+        "zh-TW": {
+            "description": "為 Unity 動畫視窗工具提供編輯器基礎架構。"
+        },
+        "ja-JP": {
+            "description": "Unity の Animation ウィンドウ向けツールの基盤となるエディター拡張です。"
+        },
+        "ko-KR": {
+            "description": "Unity 애니메이션 창 도구를 위한 에디터 전용 기반 패키지입니다."
+        }
+    },
+    "bannerUrl": "vrclearn-banner.png",
+    "bannerDarkUrl": "vrclearn-banner-dark.png",
+    "faviconUrl": "https://vrclearn.github.io/Template-VPM-Listing/assets/favicon.png"
 }
