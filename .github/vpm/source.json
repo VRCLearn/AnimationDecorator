@@ -1,0 +1,24 @@
+{
+    "name": "AnimationDecorator | VRCLearn",
+    "id": "io.github.vrclearn.animationdecorator",
+    "url": "https://vrclearn.github.io/AnimationDecorator/index.json",
+    "author": {
+        "name": "VRCLearn",
+        "url": "https://github.com/VRCLearn",
+        "email": "vpm@vrclearn.com"
+    },
+    "description": "Editor-only foundation for Unity Animation window tools.",
+    "infoLink": {
+        "url": "https://github.com/VRCLearn/AnimationDecorator",
+        "text": "Source and documentation"
+    },
+    "repository": "VRCLearn/AnimationDecorator",
+    "packages": {
+        "com.vrclearn.animationdecorator": "VRCLearn/AnimationDecorator",
+        "com.vrclearn.vrcicons": "VRCLearn/VRCIcons"
+    },
+    "githubRepos": [
+        "VRCLearn/AnimationDecorator",
+        "VRCLearn/VRCIcons"
+    ]
+}
