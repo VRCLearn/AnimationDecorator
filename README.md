@@ -59,7 +59,7 @@ The **Parameters** tab shows Float, Int, Bool or Trigger in the unused space bef
 
 ### Layers and conditions
 
-Click a layer row first. F2 starts Unity’s rename field. Ctrl+C copies the selected layer, Ctrl+V appends it to the current controller, and Ctrl+D creates a duplicate. On macOS use Command for the clipboard shortcuts. Switch controllers between copy and paste to transfer a layer. The clipboard refers to the source layer until you paste. Keep it available and do not rename it before pasting.
+Click a layer row first. F2 starts Unity’s rename field. Ctrl+C copies the selected layer, Ctrl+V appends it to the current controller, and Ctrl+D creates a duplicate. On macOS use Command for the clipboard shortcuts. Use F2 without modifiers. Adding Shift or Alt leaves shortcuts to Unity. Switch controllers between copy and paste to transfer a layer. The clipboard refers to the source layer until you paste. Keep it available and do not rename it before pasting.
 
 Layer copies own their state machines, states, transitions, behaviours and blend trees. They share animation clips and avatar masks. Missing parameters referenced by transition conditions, active state controls and blend trees are added with their original defaults. Parameters referenced only from custom scripts are outside this scan. Existing names retain their target values and types. Check the Console for a warning if types differ and review those conditions. Synchronized layers cannot be copied independently. Each paste or duplicate is one undo step.
 

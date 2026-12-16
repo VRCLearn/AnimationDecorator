@@ -68,6 +68,25 @@ namespace VRCLearn.AnimationDecorator.Tests
             Undo.PerformRedo();
             if (State() != after) throw new InvalidOperationException("Redo did not restore tint and recent color.");
             Undo.PerformUndo();
+            var surface = home.Assembly.GetType("VRCLearn.AnimationDecorator.Editor.AnimatorSurface", true);
+            var command = surface.GetMethod("LayerCommand", flags);
+            string Resolve(Event e) => (string)command.Invoke(null, new object[] { e });
+            string Key(KeyCode code, EventModifiers modifiers) =>
+                Resolve(new Event { type = EventType.KeyDown, keyCode = code, modifiers = modifiers });
+            var action = Application.platform == RuntimePlatform.OSXEditor ? EventModifiers.Command : EventModifiers.Control;
+            var other = action == EventModifiers.Command ? EventModifiers.Control : EventModifiers.Command;
+            if (Key(KeyCode.F2, EventModifiers.FunctionKey) != "Rename" ||
+                Key(KeyCode.C, action) != "Copy" || Key(KeyCode.V, action) != "Paste" || Key(KeyCode.D, action) != "Duplicate")
+                throw new InvalidOperationException("Layer shortcuts must accept their exact modifiers.");
+            foreach (var extra in new[] { EventModifiers.Shift, EventModifiers.Alt, other })
+            {
+                if (Key(KeyCode.F2, extra) != null || Key(KeyCode.C, action | extra) != null ||
+                    Key(KeyCode.V, action | extra) != null || Key(KeyCode.D, action | extra) != null)
+                    throw new InvalidOperationException("Unexpected layer command with " + extra);
+            }
+            if (Key(KeyCode.D, EventModifiers.None) != null || Key(KeyCode.V, other) != null ||
+                Resolve(new Event { type = EventType.ExecuteCommand, commandName = "Paste" }) != "Paste")
+                throw new InvalidOperationException("Layer command routing changed.");
             Debug.Log("AnimationDecorator settings and logo verified.");
         }
     }

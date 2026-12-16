@@ -153,7 +153,8 @@ namespace VRCLearn.AnimationDecorator.Editor
                 var rename = Native.Read(view, "renameOverlay");
                 bool editing = rename?.GetType().GetMethod("IsRenaming", Native.Flags)?.Invoke(rename, null) is true;
                 if (layers && !editing && !EditorGUIUtility.editingTextField && list.HasKeyboardControl() &&
-                    list.index >= 0 && list.index < list.count && !EditorApplication.isPlaying)
+                    list.index >= 0 && list.index < list.count && !EditorApplication.isPlayingOrWillChangePlaymode &&
+                    EditorWindow.focusedWindow == window)
                     HandleLayerKey(controller, list, rename, e);
                 if (e.type == EventType.Repaint)
                     Reveal(controller, view, list, layers, editing ? rename : null);
@@ -161,11 +162,31 @@ namespace VRCLearn.AnimationDecorator.Editor
             drawEditor();
         }
 
+        private static string LayerCommand(Event e)
+        {
+            const EventModifiers keys = EventModifiers.Shift | EventModifiers.Alt | EventModifiers.Control | EventModifiers.Command;
+            var modifiers = e.modifiers & keys;
+            var action = Application.platform == RuntimePlatform.OSXEditor ? EventModifiers.Command : EventModifiers.Control;
+            if (e.type == EventType.ValidateCommand || e.type == EventType.ExecuteCommand)
+                return modifiers == EventModifiers.None || modifiers == action ? e.commandName : null;
+            if (e.type != EventType.KeyDown) return null;
+            if (modifiers == EventModifiers.None && e.keyCode == KeyCode.F2) return "Rename";
+            if (modifiers != action) return null;
+            switch (e.keyCode)
+            {
+                case KeyCode.C: return "Copy";
+                case KeyCode.V: return "Paste";
+                case KeyCode.D: return "Duplicate";
+                default: return null;
+            }
+        }
+
         private void HandleLayerKey(AnimatorController controller, ReorderableList list, object rename, Event e)
         {
             var settings = AnimationOptions.instance;
             int index = list.index;
-            if (e.type == EventType.KeyDown && e.keyCode == KeyCode.F2 && settings.renameLayer && rename != null)
+            string command = LayerCommand(e);
+            if (command == "Rename" && e.type == EventType.KeyDown && settings.renameLayer && rename != null)
             {
                 var begin = rename.GetType().GetMethod("BeginRename", Native.Flags, null,
                     new[] { typeof(string), typeof(int), typeof(float) }, null);
@@ -178,13 +199,6 @@ namespace VRCLearn.AnimationDecorator.Editor
                 return;
             }
             if (!settings.layerClipboard) return;
-            string command = e.commandName;
-            if (e.type == EventType.KeyDown && (e.control || e.command))
-            {
-                if (e.keyCode == KeyCode.C) command = "Copy";
-                if (e.keyCode == KeyCode.V) command = "Paste";
-                if (e.keyCode == KeyCode.D) command = "Duplicate";
-            }
             if (command != "Copy" && command != "Duplicate" && command != "Paste") return;
             if (command == "Paste" && !LayerClipboard.Available) return;
             bool execute = e.type != EventType.ValidateCommand;
