@@ -296,7 +296,8 @@ namespace VRCLearn.AnimationDecorator.Editor
             if (!isNew && color.Equals(SharedPalette.LastColor))
                 return;
 
-            SharedPalette.Add(Text("Add Color…"), color, isNew ? new[] { color } : null, null);
+            if (isNew) colors.Add(color);
+            SharedPalette.SaveChanges(color);
         }
 
         private bool CanPreview(Rect tile)

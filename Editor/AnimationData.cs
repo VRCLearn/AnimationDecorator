@@ -99,12 +99,11 @@ namespace VRCLearn.AnimationDecorator.Editor
 
         internal void Set(string key, Color? value)
         {
-            Undo.IncrementCurrentGroup();
-            string label = Text("Node Colors");
-            SharedPalette.Remember(value, label);
+            SharedPalette.Remember(value);
             bool colored = lookup.TryGetValue(key, out var previous);
             if (colored == value.HasValue && (!colored || previous.Equals(value.Value))) return;
-            TintUndo.Record(label, key, colored ? previous : (Color?)null, value);
+            Undo.IncrementCurrentGroup();
+            TintUndo.Record(Text("Node Colors"), key, colored ? previous : (Color?)null, value);
             Assign(key, value);
         }
 

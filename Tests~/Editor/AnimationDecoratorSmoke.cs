@@ -55,7 +55,7 @@ namespace VRCLearn.AnimationDecorator.Tests
             var data = (UnityEngine.Object)tints.GetProperty("instance", flags | BindingFlags.FlattenHierarchy).GetValue(null);
             var shared = home.Assembly.GetType("VRCLearn.AnimationDecorator.Editor.SharedPalette", true);
             var recent = shared.GetProperty("LastColor", flags);
-            string State() => EditorJsonUtility.ToJson(data) + recent.GetValue(null);
+            string State() => EditorJsonUtility.ToJson(data);
             string before = State();
             string key = Guid.NewGuid().ToString("N");
             Color tint = new Color32(222, 104, 111, 255);
@@ -65,9 +65,11 @@ namespace VRCLearn.AnimationDecorator.Tests
                 throw new InvalidOperationException("Node tint must update the shared recent color.");
             tints.GetMethod("Set", instance).Invoke(data, new object[] { key, tint });
             Undo.PerformUndo();
-            if (State() != before) throw new InvalidOperationException("Undo did not restore tint and recent color.");
+            if (State() != before || (Color)recent.GetValue(null) != tint)
+                throw new InvalidOperationException("Undo should restore only the node tint and keep the recent color.");
             Undo.PerformRedo();
-            if (State() != after) throw new InvalidOperationException("Redo did not restore tint and recent color.");
+            if (State() != after || (Color)recent.GetValue(null) != tint)
+                throw new InvalidOperationException("Redo should reapply only the node tint.");
             Undo.PerformUndo();
             if (Application.isBatchMode)
                 CheckNodeUndo(tints.GetMethod("Set", instance), data, key, tint, recent);
