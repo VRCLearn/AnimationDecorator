@@ -6,7 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 
 ### Changed
 
-- Save palette edits and the last selected color outside Unity’s Undo history. Undo and Redo still apply to node colors.
+- Save palette edits and the last selected color outside Unity’s Undo history. Undo and Redo still apply to node colors. When mixing versions, undoing a palette edit recorded by a previous release can still restore the entire palette.
 - Distinguish state label abbreviations from keyboard shortcuts in preferences.
 
 ### Fixed

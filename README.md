@@ -79,6 +79,10 @@ Display preferences are stored in `UserSettings/UnityDecorator/AnimationDecorato
 
 Individual colors are stored in `UserSettings/UnityDecorator/AnimationDecorator.Data.asset`. Undo and Redo affect the node color. Editing shared swatches or choosing a recent color does not add an Undo step. Swatches and the last selected color are shared with HierarchyDecorator and ProjectDecorator in `UserSettings/UnityDecorator/UnityDecorator.Palette.json`. Restoring preferences leaves personal colors, the shared palette and the series language intact. Display options do not write to controller assets.
 
+> **Mixed versions**
+>
+> HierarchyDecorator 2.2.0, ProjectDecorator 1.2.0 and AnimationDecorator 1.0.0 record the entire palette in Undo. Undoing one of those older steps can also remove swatches or icons added afterward by an updated tool. For predictable Undo behavior, update all installed tools that share the palette before editing it.
+
 ## UnityDecorator Suite
 
 | Package | Purpose |
