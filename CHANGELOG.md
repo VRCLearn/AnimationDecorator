@@ -6,12 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 
 ### Changed
 
+- Update installed copies of HierarchyDecorator and ProjectDecorator together with this package to share palette edits and Undo history.
 - Distinguish state label abbreviations from keyboard shortcuts in preferences.
 
 ### Fixed
 
 - Only handle layer shortcuts in the focused Animator with the exact platform modifiers. Leave modified F2, Copy, Paste and Duplicate shortcuts to Unity.
 - Undo a node color and its shared recent color together. Keep other node colors when undoing after closing an additive scene.
+- Keep later shared swatches, icons and selections when undoing a change after closing an additive scene.
 - Protect the shared palette against corrupt files, external changes and interrupted writes. Keep editing in memory and warn once if it cannot be saved.
 - Undo and redo preference changes and resets independently of other edits. Restored preferences are saved to disk.
 

@@ -70,7 +70,7 @@ namespace VRCLearn.AnimationDecorator.Tests
             if (State() != after) throw new InvalidOperationException("Redo did not restore tint and recent color.");
             Undo.PerformUndo();
             if (Application.isBatchMode)
-                CheckNodeUndo(tints.GetMethod("Set", instance), data, key, tint);
+                CheckNodeUndo(tints.GetMethod("Set", instance), data, key, tint, recent);
             var surface = home.Assembly.GetType("VRCLearn.AnimationDecorator.Editor.AnimatorSurface", true);
             var command = surface.GetMethod("LayerCommand", flags);
             string Resolve(Event e) => (string)command.Invoke(null, new object[] { e });
@@ -93,7 +93,7 @@ namespace VRCLearn.AnimationDecorator.Tests
             Debug.Log("AnimationDecorator settings and logo verified.");
         }
 
-        private static void CheckNodeUndo(MethodInfo set, UnityEngine.Object data, string first, Color tint)
+        private static void CheckNodeUndo(MethodInfo set, UnityEngine.Object data, string first, Color tint, PropertyInfo recent)
         {
             const string file = "UserSettings/UnityDecorator/AnimationDecorator.Data.asset";
             string path = AssetDatabase.GenerateUniqueAssetPath("Assets/NodeUndo.unity");
@@ -105,9 +105,10 @@ namespace VRCLearn.AnimationDecorator.Tests
             void Assign(string key, Color? value) => set.Invoke(data, new object[] { key, value });
             try
             {
-                Assign(first, tint);
+                Color original = (Color)recent.GetValue(null);
+                Assign(first, original.Equals(tint) ? Color.cyan : tint);
                 var extra = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
-                try { Assign(later, tint); }
+                try { Assign(later, original); }
                 finally { EditorSceneManager.CloseScene(extra, true); }
                 Undo.PerformUndo();
                 string remaining = File.ReadAllText(file);
@@ -117,6 +118,8 @@ namespace VRCLearn.AnimationDecorator.Tests
                 string restored = File.ReadAllText(file);
                 if (!restored.Contains(first) || !restored.Contains(later))
                     throw new InvalidOperationException("Redo did not keep both node tints.");
+                if (!original.Equals(recent.GetValue(null)))
+                    throw new InvalidOperationException("Redo changed a later selection of the same original color.");
                 Assign(later, null);
                 Assign(first, null);
             }

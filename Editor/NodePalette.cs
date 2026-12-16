@@ -296,11 +296,7 @@ namespace VRCLearn.AnimationDecorator.Editor
             if (!isNew && color.Equals(SharedPalette.LastColor))
                 return;
 
-            Undo.IncrementCurrentGroup();
-            Undo.RegisterCompleteObjectUndo(SharedPalette.Owner, Text("Add Color…"));
-            if (isNew)
-                colors.Add(color);
-            SharedPalette.SaveChanges(color);
+            SharedPalette.Add(Text("Add Color…"), color, isNew ? new[] { color } : null, null);
         }
 
         private bool CanPreview(Rect tile)
@@ -359,12 +355,7 @@ namespace VRCLearn.AnimationDecorator.Editor
 
         private static void RemovePaletteColor(Color color)
         {
-            if (!SharedPalette.Colors.Contains(color))
-                return;
-            Undo.IncrementCurrentGroup();
-            Undo.RegisterCompleteObjectUndo(SharedPalette.Owner, Text("Remove from Palette"));
-            SharedPalette.Colors.Remove(color);
-            SharedPalette.SaveChanges(SharedPalette.LastColor.Equals(color) ? RowColors[0] : SharedPalette.LastColor);
+            SharedPalette.RemoveColor(color, RowColors[0]);
         }
 
         private void HandleRemoveMenuInput(Event evt)
