@@ -8,7 +8,7 @@ The VPM manifest requires VRCIcons 1.0.0 or later. Local installation through Un
 
 In Unity Package Manager choose **Add package from disk** and select this repository’s `package.json`.
 
-Open **Tools → UnityDecorator → AnimationDecorator → Settings** or select **UnityDecorator → AnimationDecorator** in Preferences. Select **UnityDecorator** to change the shared language and navigate between installed tools.
+Open **Tools → UnityDecorator → AnimationDecorator → Settings** or select **UnityDecorator → AnimationDecorator** in Preferences. The same Tools submenu offers **Language** for the suite and **Restore Default Settings** for AnimationDecorator only.
 
 ## Animator parameters
 
@@ -30,7 +30,7 @@ Each state shows its name above its motion. The icon identifies a clip or blend 
 
 ## Canvas
 
-Unity draws the default canvas. In **Canvas**, customize the background, major and minor lines, node text, selection outline and node fills by category. Each major interval is divided into equal snap steps. Dragging snaps to the grid by default. Hold Ctrl to invert the current snapping preference. Alt-click a node to pick an individual tint from the palette. Hover over a swatch to preview it, click to apply, or use the reset tile to return to the category color. Use + to add a shared swatch, then click it to apply. Right-click a custom swatch to remove it without changing existing node, folder or object colors.
+Unity draws the default canvas. In **Canvas**, customize the background, major and minor lines, node text, selection outline and node fills by category. Each major interval is divided into equal snap steps. Dragging snaps to the grid by default. Hold Ctrl to invert the current snapping preference. Press and release Alt + left click on the same node to open the palette. Dragging or adding Shift, Ctrl or Cmd cancels the gesture. Hover over a swatch to preview it, click to apply, or use the reset tile to return to the category color. Use + to add a shared swatch, then click it to apply. Right-click a custom swatch to remove it without changing existing node, folder or object colors.
 
 Individual colors are stored in `UserSettings/UnityDecorator/AnimationDecorator.Data.asset`. The shared swatches and recent color use `UserSettings/UnityDecorator/UnityDecorator.Palette.json`. Restoring preferences leaves personal colors, the shared palette and the series language intact. Display options do not write to controller assets.
 

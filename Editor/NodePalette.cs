@@ -1,5 +1,6 @@
 // Copyright (c) 2026 VRCLearn. SPDX-License-Identifier: MIT OR Apache-2.0
 using System;
+using System.Collections.Generic;
 using System.Reflection;
 using UnityEditor;
 using UnityEditorInternal;
@@ -18,8 +19,15 @@ namespace VRCLearn.AnimationDecorator.Editor
         private const float TileSize = 24f;
         private const float TileStep = 26f;
         private const float ArtworkSize = 14f;
-        // The centered glyph occupies about two thirds of each padded icon.
-        private const float ActionArtworkSize = 16f;
+        private const float ActionArtworkSize = 10f;
+        private static readonly Rect FullTexture = new Rect(0, 0, 1, 1);
+        private static readonly Dictionary<Texture2D, ArtworkMetrics> ArtworkCache = new Dictionary<Texture2D, ArtworkMetrics>();
+
+        private struct ArtworkMetrics
+        {
+            public Rect bounds;
+            public Vector2 opticalCenter;
+        }
         private const float ColorTilesY = 47f;
         private const float PopupGap = 4f;
 
@@ -168,7 +176,11 @@ namespace VRCLearn.AnimationDecorator.Editor
                 EditorGUI.LabelField(new Rect(Left, 5, 219, 18), new GUIContent(nodeTitle, nodeTitle), EditorStyles.boldLabel);
                 EditorGUI.LabelField(new Rect(Left, 24, 176, 15), Text("Node Color"), EditorStyles.miniBoldLabel);
                 if (DrawActionTile(IconTile(224, 22), addArtwork, "Add Color…"))
-                    OpenColorPicker(SharedPalette.LastColor);
+                {
+                    Color last = SharedPalette.LastColor;
+                    OpenColorPicker(Array.IndexOf(RowColors, last) >= 0 || SharedPalette.Colors.Contains(last)
+                        ? last : RowColors[0]);
+                }
 
                 var clear = PaletteTile(0, ColorTilesY);
                 hovering = CanPreview(clear);
@@ -217,13 +229,19 @@ namespace VRCLearn.AnimationDecorator.Editor
             Type pickerType = typeof(EditorWindow).Assembly.GetType("UnityEditor.ColorPicker", true);
             Type[] parameters = { typeof(Action<Color>), typeof(Color), typeof(bool), typeof(bool) };
             MethodInfo show = pickerType.GetMethod("Show", parameters);
+            // Unity also ships a five-argument picker with an optional transparent start.
+            show ??= pickerType.GetMethod("Show", new[] { typeof(Action<Color>), typeof(Color),
+                typeof(bool), typeof(bool), typeof(bool) });
+            if (show == null) throw new MissingMethodException(pickerType.FullName, "Show");
             Color chosen = initial;
             Action<Color> onColorChanged = color => chosen = color;
             choosingPaletteItem = true;
             SetPreview(false);
             try
             {
-                show.Invoke(null, new object[] { onColorChanged, initial, false, false });
+                show.Invoke(null, show.GetParameters().Length == 4
+                    ? new object[] { onColorChanged, initial, false, false }
+                    : new object[] { onColorChanged, initial, false, false, false });
             }
             catch
             {
@@ -432,14 +450,111 @@ namespace VRCLearn.AnimationDecorator.Editor
             return new Rect(tile.x + inset, tile.y + inset, ArtworkSize, ArtworkSize);
         }
 
+        private static Rect FitArtwork(Rect tile, ArtworkMetrics metrics, int width, int height, float artworkSize)
+        {
+            Rect uv = metrics.bounds;
+            var size = new Vector2(uv.width * width, uv.height * height);
+            float scale = artworkSize / Mathf.Max(size.x, size.y);
+            size *= scale;
+            Vector2 offset = metrics.opticalCenter - uv.center;
+            var correction = new Vector2(offset.x * width, -offset.y * height) * scale;
+            return new Rect(tile.center - size / 2f - correction, size);
+        }
+
+        private static ArtworkMetrics GetArtworkMetrics(Texture2D texture)
+        {
+            if (ArtworkCache.TryGetValue(texture, out ArtworkMetrics metrics))
+            {
+                return metrics;
+            }
+
+            metrics = new ArtworkMetrics { bounds = FullTexture, opticalCenter = FullTexture.center };
+            if (SystemInfo.graphicsDeviceType != UnityEngine.Rendering.GraphicsDeviceType.Null)
+            {
+                int width = Mathf.Min(texture.width, 40);
+                int height = Mathf.Min(texture.height, 40);
+                var target = RenderTexture.GetTemporary(width, height, 0, RenderTextureFormat.ARGB32);
+                RenderTexture previous = RenderTexture.active;
+                var sample = new Texture2D(width, height, TextureFormat.RGBA32, false);
+                try
+                {
+                    Graphics.Blit(texture, target);
+                    RenderTexture.active = target;
+                    sample.ReadPixels(new Rect(0f, 0f, width, height), 0, 0, false);
+                    metrics = MeasureArtwork(sample.GetPixels32(), width, height);
+                }
+                finally
+                {
+                    RenderTexture.active = previous;
+                    RenderTexture.ReleaseTemporary(target);
+                    DestroyImmediate(sample);
+                }
+            }
+
+            ArtworkCache[texture] = metrics;
+            return metrics;
+        }
+
+        private static ArtworkMetrics MeasureArtwork(Color32[] pixels, int width, int height)
+        {
+            int xMin = width;
+            int yMin = height;
+            int xMax = -1;
+            int yMax = -1;
+            float weight = 0f;
+            Vector2 weightedPosition = Vector2.zero;
+            for (int y = 0; y < height; y++)
+            {
+                for (int x = 0; x < width; x++)
+                {
+                    int alpha = pixels[y * width + x].a;
+                    if (alpha <= 8)
+                    {
+                        continue;
+                    }
+
+                    xMin = Mathf.Min(xMin, x);
+                    yMin = Mathf.Min(yMin, y);
+                    xMax = Mathf.Max(xMax, x);
+                    yMax = Mathf.Max(yMax, y);
+
+                    // Favor the solid glyph over faint antialiasing and drop shadows.
+                    float sampleWeight = alpha * alpha;
+                    weight += sampleWeight;
+                    weightedPosition += new Vector2(x + 0.5f, y + 0.5f) * sampleWeight;
+                }
+            }
+
+            if (weight == 0f)
+            {
+                return new ArtworkMetrics { bounds = FullTexture, opticalCenter = FullTexture.center };
+            }
+
+            return new ArtworkMetrics
+            {
+                bounds = Rect.MinMaxRect((float)xMin / width, (float)yMin / height,
+                    (float)(xMax + 1) / width, (float)(yMax + 1) / height),
+                opticalCenter = new Vector2(weightedPosition.x / (weight * width), weightedPosition.y / (weight * height))
+            };
+        }
+
         private bool DrawActionTile(Rect tile, Texture2D icon, string tooltip, bool selected = false)
         {
             bool clicked = DrawTile(tile, selected, new GUIContent("", Text(tooltip)));
             if (icon && Event.current.type == EventType.Repaint)
             {
-                float inset = (TileSize - ActionArtworkSize) / 2;
-                GUI.DrawTexture(InsetTile(tile, inset), icon, ScaleMode.ScaleToFit, true, 0,
-                    EditorStyles.label.normal.textColor, 0, 0);
+                var metrics = GetArtworkMetrics(icon);
+                var artwork = FitArtwork(tile, metrics, icon.width, icon.height, ActionArtworkSize);
+                var previous = GUI.color;
+                try
+                {
+                    GUI.color *= EditorStyles.label.normal.textColor;
+                    GUI.DrawTextureWithTexCoords(artwork, icon, metrics.bounds, true);
+                }
+                finally
+                {
+                    GUI.color = previous;
+                }
             }
             return clicked;
         }

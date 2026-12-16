@@ -27,6 +27,7 @@ namespace VRCLearn.AnimationDecorator.Editor
         private readonly Dictionary<UnityEngine.Object, string> keys = new Dictionary<UnityEngine.Object, string>();
         private AnimatorStateMachine scope;
         private bool alt;
+        private string pressedNode;
         private readonly NodeStyles styles = new NodeStyles();
         private readonly List<(object node, StateInfo info)> visible = new List<(object, StateInfo)>();
         private GUIStyle title, tiny;
@@ -45,6 +46,11 @@ namespace VRCLearn.AnimationDecorator.Editor
         {
             var e = Event.current;
             var type = e.type;
+            bool paletteGesture = e.alt && !e.shift && !e.control && !e.command;
+            string pressed = pressedNode;
+            if ((e.isKey && !paletteGesture) || e.rawType == EventType.MouseDown || e.rawType == EventType.MouseUp ||
+                e.rawType == EventType.MouseDrag || type == EventType.Ignore || type == EventType.MouseLeaveWindow)
+                pressedNode = null;
             if (type == EventType.Layout || Position == null || Nodes == null || State == null || Machine == null)
             {
                 original();
@@ -63,8 +69,10 @@ namespace VRCLearn.AnimationDecorator.Editor
                 alt = e.alt;
                 window.Repaint();
             }
-            if (type == EventType.MouseDown && e.alt && e.button == 0 && settings.individual)
-                VisitNodes(settings, true);
+            // Let Unity handle Alt-drag. Only a matching press and release opens a palette.
+            if (paletteGesture && e.button == 0 && settings.individual &&
+                (type == EventType.MouseDown || (type == EventType.MouseUp && pressed != null)))
+                VisitNodes(settings, true, pressed);
 
             if (type == EventType.Repaint)
             {
@@ -172,7 +180,7 @@ namespace VRCLearn.AnimationDecorator.Editor
             return id + "/" + kind;
         }
 
-        private void VisitNodes(AnimationOptions s, bool picking)
+        private void VisitNodes(AnimationOptions s, bool picking, string pressed = null)
         {
             var model = Native.Field(window, "stateMachineGraph");
             if (model == null || !(Nodes.GetValue(model) is System.Collections.IList nodes)) return;
@@ -205,10 +213,26 @@ namespace VRCLearn.AnimationDecorator.Editor
                 if (picking)
                 {
                     if (key == null) return;
-                    Event.current.Use();
-                    NodePalette.Open(key, (string)Native.Read(node, "title"), GUIUtility.GUIToScreenRect(r));
+                    if (Event.current.type == EventType.MouseDown)
+                        pressedNode = key;
+                    else if (pressed == key)
+                    {
+                        var screen = GUIUtility.GUIToScreenRect(r);
+                        var title = (string)Native.Read(node, "title");
+                        EditorApplication.update += OpenPalette;
+
+                        void OpenPalette()
+                        {
+                            EditorApplication.update -= OpenPalette;
+                            if (window && current && item && s.individual && Native.Controller(window) == controller)
+                                NodePalette.Open(key, title, screen);
+                        }
+                    }
                     return;
                 }
+                var evt = Event.current;
+                if (s.individual && evt.alt && !evt.shift && !evt.control && !evt.command)
+                    EditorGUIUtility.AddCursorRect(r, MouseCursor.Link);
                 Color tint = default;
                 bool individual = key != null && AnimationData.instance.TryGet(key, out tint);
                 if (key != null && NodePalette.TryPreview(key, out var preview))
