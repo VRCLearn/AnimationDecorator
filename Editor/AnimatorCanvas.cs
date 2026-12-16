@@ -24,7 +24,9 @@ namespace VRCLearn.AnimationDecorator.Editor
         private readonly IMGUIContainer graph;
         private readonly Action original;
         private readonly Dictionary<AnimatorState, StateInfo> labels = new Dictionary<AnimatorState, StateInfo>();
-        private readonly Dictionary<UnityEngine.Object, string> keys = new Dictionary<UnityEngine.Object, string>();
+        private readonly Dictionary<(UnityEngine.Object, string), string> keys =
+            new Dictionary<(UnityEngine.Object, string), string>();
+        private readonly GUIContent marker = new GUIContent();
         private AnimatorStateMachine scope;
         private bool alt;
         private string pressedNode;
@@ -171,13 +173,15 @@ namespace VRCLearn.AnimationDecorator.Editor
         private string Key(UnityEngine.Object item, string kind)
         {
             if (!item) return null;
-            if (!keys.TryGetValue(item, out string id))
+            // The same state machine owns several different nodes (Entry, Exit and Any State).
+            var key = (item, kind);
+            if (!keys.TryGetValue(key, out string id))
             {
                 if (!AssetDatabase.TryGetGUIDAndLocalFileIdentifier(item, out string guid, out long local) || local == 0)
                     return null;
-                keys[item] = id = guid + "/" + local;
+                keys[key] = id = guid + "/" + local + "/" + kind;
             }
-            return id + "/" + kind;
+            return id;
         }
 
         private void VisitNodes(AnimationOptions s, bool picking, string pressed = null)
@@ -216,18 +220,7 @@ namespace VRCLearn.AnimationDecorator.Editor
                     if (Event.current.type == EventType.MouseDown)
                         pressedNode = key;
                     else if (pressed == key)
-                    {
-                        var screen = GUIUtility.GUIToScreenRect(r);
-                        var title = (string)Native.Read(node, "title");
-                        EditorApplication.update += OpenPalette;
-
-                        void OpenPalette()
-                        {
-                            EditorApplication.update -= OpenPalette;
-                            if (window && current && item && s.individual && Native.Controller(window) == controller)
-                                NodePalette.Open(key, title, screen);
-                        }
-                    }
+                        QueuePalette(key, node, r, item, current, controller, s);
                     return;
                 }
                 var evt = Event.current;
@@ -260,6 +253,21 @@ namespace VRCLearn.AnimationDecorator.Editor
             }
         }
 
+        private void QueuePalette(string key, object node, Rect rect, UnityEngine.Object item,
+            AnimatorStateMachine machine, AnimatorController controller, AnimationOptions settings)
+        {
+            var screen = GUIUtility.GUIToScreenRect(rect);
+            var caption = (string)Native.Read(node, "title");
+            EditorApplication.update += OpenPalette;
+
+            void OpenPalette()
+            {
+                EditorApplication.update -= OpenPalette;
+                if (window && machine && item && settings.individual && Native.Controller(window) == controller)
+                    NodePalette.Open(key, caption, screen);
+            }
+        }
+
         private static GUIStyle Label(int size) => new GUIStyle(EditorStyles.label)
         {
             alignment = TextAnchor.MiddleCenter, clipping = TextClipping.Clip,
@@ -282,13 +290,13 @@ namespace VRCLearn.AnimationDecorator.Editor
             float width = r.width - (flags ? 86 : 16);
             float center = r.center.x - (flags ? 4 : 0);
             var first = new Rect(center - width / 2, (two ? top : r.center.y) - 8, width, 16);
-            GUI.Label(first, Fit(info.title, title, width), title);
+            GUI.Label(first, info.heading.Get(info.title, title, width), title);
             if (two)
             {
                 const float size = 14;
                 float space = (icon ? size + 2 : 0) + (loop ? size + 2 : 0);
                 tiny.normal.textColor = ink * new Color(1, 1, 1, 0.84f);
-                var caption = Fit(name ? info.motion ?? Text("None") : "", tiny, width - space);
+                var caption = info.caption.Get(name ? info.motion ?? Text("None") : "", tiny, width - space);
                 float length = tiny.CalcSize(caption).x;
                 float x = center - (length + space) / 2;
                 if (icon)
@@ -308,7 +316,9 @@ namespace VRCLearn.AnimationDecorator.Editor
             void Mark(float right, float y, string value, bool on, string tip)
             {
                 tiny.normal.textColor = ink * new Color(1, 1, 1, on ? 1 : 0.3f);
-                GUI.Label(new Rect(r.xMax - right - 10, y - 8, 20, 16), new GUIContent(value, tip), tiny);
+                marker.text = value;
+                marker.tooltip = tip;
+                GUI.Label(new Rect(r.xMax - right - 10, y - 8, 20, 16), marker, tiny);
             }
             if (all || s.showWD) Mark(32, top, "WD", info.wd, "Write Defaults");
             if (all || s.showBehaviours) Mark(12, top, "B", info.behaviour, Text("State Behaviours"));
@@ -333,8 +343,27 @@ namespace VRCLearn.AnimationDecorator.Editor
             return content;
         }
 
+        private struct FittedLabel
+        {
+            private GUIContent content;
+            private float width, pixelsPerPoint;
+
+            internal GUIContent Get(string text, GUIStyle style, float available)
+            {
+                float scale = EditorGUIUtility.pixelsPerPoint;
+                if (content == null || content.tooltip != text || width != available || pixelsPerPoint != scale)
+                {
+                    content = Fit(text, style, available);
+                    width = available;
+                    pixelsPerPoint = scale;
+                }
+                return content;
+            }
+        }
+
         private sealed class StateInfo
         {
+            internal FittedLabel heading, caption;
             internal readonly bool behaviour, wd, time, speed, loop, tree;
             internal readonly string title, motion;
             internal StateInfo(AnimatorController c, AnimatorState state, int layer)
