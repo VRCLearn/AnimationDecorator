@@ -6,6 +6,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 
 ### Fixed
 
+- Protect the shared palette against corrupt files, external changes and interrupted writes. Keep editing in memory and warn once if it cannot be saved.
 - Undo and redo preference changes and resets independently of other edits. Restored preferences are saved to disk.
 
 ## [1.0.0] - 2026-12-16
