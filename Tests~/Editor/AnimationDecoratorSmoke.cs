@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 
 namespace VRCLearn.AnimationDecorator.Tests
@@ -68,6 +69,8 @@ namespace VRCLearn.AnimationDecorator.Tests
             Undo.PerformRedo();
             if (State() != after) throw new InvalidOperationException("Redo did not restore tint and recent color.");
             Undo.PerformUndo();
+            if (Application.isBatchMode)
+                CheckNodeUndo(tints.GetMethod("Set", instance), data, key, tint);
             var surface = home.Assembly.GetType("VRCLearn.AnimationDecorator.Editor.AnimatorSurface", true);
             var command = surface.GetMethod("LayerCommand", flags);
             string Resolve(Event e) => (string)command.Invoke(null, new object[] { e });
@@ -88,6 +91,43 @@ namespace VRCLearn.AnimationDecorator.Tests
                 Resolve(new Event { type = EventType.ExecuteCommand, commandName = "Paste" }) != "Paste")
                 throw new InvalidOperationException("Layer command routing changed.");
             Debug.Log("AnimationDecorator settings and logo verified.");
+        }
+
+        private static void CheckNodeUndo(MethodInfo set, UnityEngine.Object data, string first, Color tint)
+        {
+            const string file = "UserSettings/UnityDecorator/AnimationDecorator.Data.asset";
+            string path = AssetDatabase.GenerateUniqueAssetPath("Assets/NodeUndo.unity");
+            var active = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+            bool untitled = string.IsNullOrEmpty(active.path);
+            if (untitled && (active.isDirty || !EditorSceneManager.SaveScene(active, path)))
+                throw new InvalidOperationException("Use a clean batch scene to test node Undo.");
+            string later = Guid.NewGuid().ToString("N");
+            void Assign(string key, Color? value) => set.Invoke(data, new object[] { key, value });
+            try
+            {
+                Assign(first, tint);
+                var extra = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Additive);
+                try { Assign(later, tint); }
+                finally { EditorSceneManager.CloseScene(extra, true); }
+                Undo.PerformUndo();
+                string remaining = File.ReadAllText(file);
+                if (remaining.Contains(first) || !remaining.Contains(later))
+                    throw new InvalidOperationException("Undo removed a later node tint.");
+                Undo.PerformRedo();
+                string restored = File.ReadAllText(file);
+                if (!restored.Contains(first) || !restored.Contains(later))
+                    throw new InvalidOperationException("Redo did not keep both node tints.");
+                Assign(later, null);
+                Assign(first, null);
+            }
+            finally
+            {
+                if (untitled)
+                {
+                    EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+                    AssetDatabase.DeleteAsset(path);
+                }
+            }
         }
     }
 }
