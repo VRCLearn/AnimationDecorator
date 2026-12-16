@@ -26,6 +26,8 @@ namespace VRCLearn.AnimationDecorator.Editor
 
         private static readonly Dictionary<string, string[]> Translations = new Dictionary<string, string[]>
         {
+            { "Alt + Click", new[] { "Alt + クリック", "Alt + 클릭", "Alt + 按一下", "Alt + 单击" } },
+            { "Restore the default Animator settings?", new[] { "Animator の設定を既定値に戻しますか？", "Animator 기본 설정을 복원할까요?", "要恢復 Animator 的預設設定嗎？", "要恢复 Animator 的默认设置吗？" } },
             { "Language", new[] { "言語", "언어", "語言", "语言" } },
             { "Restore Defaults", new[] { "既定に戻す", "기본값 복원", "恢復預設", "恢复默认" } },
             { "No settings to reset", new[] { "リセットできる設定はありません", "초기화할 설정이 없습니다", "沒有可重設的設定", "暂无可重置的设置" } },
@@ -95,8 +97,6 @@ namespace VRCLearn.AnimationDecorator.Editor
             { "Missing state behaviour.", new[] { "ステートのビヘイビアが見つかりません。", "상태 동작이 누락되었습니다.", "缺少狀態行為指令碼。", "缺少状态行为脚本。" } },
             { "Kept target parameters with different types", new[] { "型が異なるため対象側のパラメーターを維持", "유형이 다른 대상 파라미터 유지", "已保留類型不同的目標參數", "已保留类型不同的目标参数" } },
             { "Show Parameter Types", new[] { "パラメーターの型を表示", "파라미터 타입 표시", "顯示參數類型", "显示参数类型" } },
-            { "Reset AnimationDecorator preferences?", new[] { "AnimationDecorator の設定をリセットしますか？", "AnimationDecorator 설정을 초기화하시겠습니까?", "要重設 AnimationDecorator 的偏好設定嗎？", "要重置 AnimationDecorator 的偏好设置吗？" } },
-            { "UnityDecorator Home", new[] { "UnityDecorator ホーム", "UnityDecorator 홈", "UnityDecorator 首頁", "UnityDecorator 首页" } },
         };
 
         private static SettingsLanguage language = SettingsLanguage.Auto;
