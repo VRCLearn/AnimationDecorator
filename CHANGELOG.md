@@ -11,6 +11,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 
 ### Fixed
 
+- Refresh titles, versions, tabs and shortcut labels when switching editor themes.
 - Only handle layer shortcuts in the focused Animator with the exact platform modifiers. Leave modified F2, Copy, Paste and Duplicate shortcuts to Unity.
 - Keep other node colors when undoing after closing an additive scene.
 - Protect the shared palette against corrupt files, external changes and interrupted writes. Keep editing in memory and warn once if it cannot be saved.
