@@ -64,10 +64,10 @@ namespace VRCLearn.AnimationDecorator.Editor
                 case 1:
                     Panel.Section("State Labels");
                     Panel.Toggle("Motion Name", ref s.showMotion);
-                    Panel.Toggle("State Behaviours", ref s.showBehaviours, "B");
-                    Panel.Toggle("Write Defaults", ref s.showWD, "WD");
-                    Panel.Toggle("Motion Time Parameter", ref s.showTime, "M");
-                    Panel.Toggle("Speed Parameter", ref s.showSpeed, "S");
+                    Panel.Toggle("State Behaviours", ref s.showBehaviours, marker: "B");
+                    Panel.Toggle("Write Defaults", ref s.showWD, marker: "WD");
+                    Panel.Toggle("Motion Time Parameter", ref s.showTime, marker: "M");
+                    Panel.Toggle("Speed Parameter", ref s.showSpeed, marker: "S");
                     Panel.Toggle("Blend Tree Icon", ref s.showTree);
                     Panel.Toggle("Loop Time Icon", ref s.showLoop);
                     Panel.Toggle("Hold to Reveal All Labels", ref s.altReveal, "Alt");

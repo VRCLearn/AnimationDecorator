@@ -66,16 +66,17 @@ namespace VRCLearn.AnimationDecorator.Editor
             float width = Mathf.Min(132f, r.width * 0.46f);
             r.y += 2;
             r.height = 18;
-            GUI.Label(new Rect(r.x, r.y, r.width - width - 4, 18), new GUIContent(SettingsLocalization.Text(label)));
+            string text = SettingsLocalization.Text(label);
+            GUI.Label(new Rect(r.x, r.y, r.width - width - 4, 18), new GUIContent(text, text));
             r.xMin = r.xMax - width;
             return r;
         }
 
-        internal void Toggle(string label, ref bool value, string shortcut = null)
+        internal void Toggle(string label, ref bool value, string shortcut = null, string marker = null)
         {
             Rect r = Row(22);
             var check = new Rect(r.xMax - 16, r.y + 2, 16, 18);
-            Caption(r, label, shortcut, check.xMin - 9);
+            Caption(r, label, shortcut, check.xMin - 9, marker);
             value = EditorGUI.Toggle(check, value);
             if (GUI.enabled && Event.current.type == EventType.MouseDown && Event.current.button == 0 &&
                 r.Contains(Event.current.mousePosition) && !check.Contains(Event.current.mousePosition))
@@ -86,7 +87,7 @@ namespace VRCLearn.AnimationDecorator.Editor
             }
         }
 
-        private void Caption(Rect row, string label, string shortcut, float right)
+        private void Caption(Rect row, string label, string shortcut, float right, string marker)
         {
             var caption = new Rect(row.x, row.y + 2, Mathf.Max(0, row.width - 20), 18);
             if (shortcut != null)
@@ -100,6 +101,7 @@ namespace VRCLearn.AnimationDecorator.Editor
                 GUI.Label(badge, key, keyLabel);
             }
             string text = SettingsLocalization.Text(label);
+            if (marker != null) text += " (" + marker + ")";
             GUI.Label(caption, new GUIContent(text, text));
         }
 
