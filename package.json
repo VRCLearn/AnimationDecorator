@@ -1,7 +1,7 @@
 {
     "name": "com.vrclearn.animationdecorator",
     "displayName": "AnimationDecorator",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "unity": "2022.3",
     "description": "Enhance the Unity Animator with parameter types, layer editing, state labels, node colors and grid controls.",
     "localizations": {
@@ -47,5 +47,5 @@
         "com.vrclearn.vrcicons": ">=1.0.0"
     },
     "changelogUrl": "https://github.com/VRCLearn/AnimationDecorator/blob/main/CHANGELOG.md",
-    "url": "https://github.com/VRCLearn/AnimationDecorator/releases/download/1.0.0/com.vrclearn.animationdecorator-1.0.0.zip"
+    "url": "https://github.com/VRCLearn/AnimationDecorator/releases/download/1.1.0/com.vrclearn.animationdecorator-1.1.0.zip"
 }

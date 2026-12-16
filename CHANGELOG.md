@@ -4,6 +4,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-17
+
 ### Changed
 
 - Save palette edits and the last selected color outside Unity’s Undo history. Undo and Redo still apply to node colors. When mixing versions, undoing a palette edit recorded by a previous release can still restore the entire palette.
@@ -30,5 +32,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 - Initialize AnimationDecorator as a standalone editor package.
 - Add the AnimationDecorator preferences page and menu entry, shared language selection and UnityDecorator home.
 
-[Unreleased]: https://github.com/VRCLearn/AnimationDecorator/compare/1.0.0...HEAD
+[Unreleased]: https://github.com/VRCLearn/AnimationDecorator/compare/1.1.0...HEAD
+[1.1.0]: https://github.com/VRCLearn/AnimationDecorator/compare/1.0.0...1.1.0
 [1.0.0]: https://github.com/VRCLearn/AnimationDecorator/releases/tag/1.0.0
