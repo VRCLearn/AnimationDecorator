@@ -24,7 +24,7 @@ namespace VRCLearn.AnimationDecorator.Editor
         public bool showLoop = true;
         public bool altReveal = true;
         public bool snap = true;
-        public bool customGrid;
+        public bool customGrid = true;
         public int majorGridSize = 100;
         public int minorDivisions = 10;
         internal float Step => customGrid ? majorGridSize / (float)minorDivisions : 10f;
@@ -62,7 +62,8 @@ namespace VRCLearn.AnimationDecorator.Editor
             showParameterTypes = revealParameters = revealLayers = renameLayer = fullWeight = true;
             layerClipboard = keepConditionMode = showMotion = showWD = showTime = showSpeed = true;
             showBehaviours = showTree = showLoop = altReveal = snap = individual = true;
-            customGrid = customText = customHighlight = false;
+            customGrid = true;
+            customText = customHighlight = false;
             majorGridSize = 100;
             minorDivisions = 10;
             majorLine = Major;
