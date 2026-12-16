@@ -7,7 +7,7 @@
         "url": "https://github.com/VRCLearn",
         "email": "vpm@vrclearn.com"
     },
-    "description": "Editor-only foundation for Unity Animation window tools.",
+    "description": "Enhance the Unity Animator with parameter types, layer editing, state labels, node colors and grid controls.",
     "infoLink": {
         "url": "https://github.com/VRCLearn/AnimationDecorator",
         "text": "Source and documentation"
@@ -23,16 +23,16 @@
     ],
     "localizations": {
         "zh-CN": {
-            "description": "为 Unity 动画窗口工具提供编辑器基础框架。"
+            "description": "在 Unity Animator 中显示参数类型和状态标识，编辑图层，自定义节点颜色和网格。"
         },
         "zh-TW": {
-            "description": "為 Unity 動畫視窗工具提供編輯器基礎架構。"
+            "description": "在 Unity Animator 中顯示參數類型與狀態標記，編輯圖層，自訂節點顏色與網格。"
         },
         "ja-JP": {
-            "description": "Unity の Animation ウィンドウ向けツールの基盤となるエディター拡張です。"
+            "description": "Unity の Animator でパラメーターの型やステートのラベルを表示し、レイヤーの編集やノードの色とグリッドのカスタマイズができます。"
         },
         "ko-KR": {
-            "description": "Unity 애니메이션 창 도구를 위한 에디터 전용 기반 패키지입니다."
+            "description": "Unity Animator에서 파라미터 유형과 상태 라벨을 표시하고 레이어를 편집하며 노드 색상과 그리드를 맞춤 설정할 수 있습니다."
         }
     },
     "bannerUrl": "vrclearn-banner.png",
