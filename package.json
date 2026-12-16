@@ -4,6 +4,24 @@
     "version": "0.1.0",
     "unity": "2022.3",
     "description": "Enhance the Unity Animator with parameter types, layer editing, state labels, node colors and grid controls.",
+    "localizations": {
+        "zh-CN": {
+            "displayName": "AnimationDecorator",
+            "description": "在 Unity Animator 中显示参数类型和状态标识，编辑图层，自定义节点颜色和网格。"
+        },
+        "zh-TW": {
+            "displayName": "AnimationDecorator",
+            "description": "在 Unity Animator 中顯示參數類型與狀態標記，編輯圖層，自訂節點顏色與網格。"
+        },
+        "ja-JP": {
+            "displayName": "AnimationDecorator",
+            "description": "Unity の Animator でパラメーターの型やステートのラベルを表示し、レイヤーの編集やノードの色とグリッドのカスタマイズができます。"
+        },
+        "ko-KR": {
+            "displayName": "AnimationDecorator",
+            "description": "Unity Animator에서 파라미터 유형과 상태 라벨을 표시하고 레이어를 편집하며 노드 색상과 그리드를 맞춤 설정할 수 있습니다."
+        }
+    },
     "keywords": [
         "editor",
         "animation",
@@ -15,6 +33,15 @@
         "url": "https://github.com/VRCLearn",
         "email": "vpm@vrclearn.com"
     },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/VRCLearn/AnimationDecorator.git"
+    },
+    "documentationUrl": "https://github.com/VRCLearn/AnimationDecorator#readme",
+    "bugs": {
+        "url": "https://github.com/VRCLearn/AnimationDecorator/issues"
+    },
+    "licensesUrl": "https://github.com/VRCLearn/AnimationDecorator/blob/main/LICENSE.md",
     "dependencies": {},
     "vpmDependencies": {
         "com.vrclearn.vrcicons": ">=1.0.0"
