@@ -4,16 +4,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Ver
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-16
+
 ### Added
 
 - Add a UnityDecorator node palette with hover previews, shared swatches and reset.
 - Add layer shortcuts, layer and parameter scrolling, default layer weight and compatible condition mode preservation.
 - Add two-line state and motion labels, dimmed inactive indicators and Alt reveal.
 - Enable the custom grid by default and add major and minor grid controls, Ctrl-inverted snapping, canvas, text and selection colors and category and individual node colors.
-
 - Show optional type labels and full-name tooltips in the Animator Parameters tab.
-
 - Declare VRCIcons 1.0.0 or later as a VPM dependency. UPM installation remains independent.
-
 - Initialize AnimationDecorator as a standalone editor package.
 - Add the AnimationDecorator preferences page and menu entry, shared language selection and UnityDecorator home.
+
+[Unreleased]: https://github.com/VRCLearn/AnimationDecorator/compare/1.0.0...HEAD
+[1.0.0]: https://github.com/VRCLearn/AnimationDecorator/releases/tag/1.0.0

@@ -2,7 +2,9 @@
 
 Editor-only tools for the Unity Animator. Requires Unity 2022.3 or newer. It has no runtime components or dependencies on other Decorator packages.
 
-## Install locally
+## Installation
+
+Add the [VPM repository](https://vrclearn.github.io/AnimationDecorator/) to VCC or ALCOMD3 and install AnimationDecorator. You can also import the .unitypackage from [GitHub Releases](https://github.com/VRCLearn/AnimationDecorator/releases/latest).
 
 The VPM manifest requires VRCIcons 1.0.0 or later. Local installation through Unity Package Manager works without it.
 
