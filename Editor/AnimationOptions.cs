@@ -40,9 +40,20 @@ namespace VRCLearn.AnimationDecorator.Editor
         public bool individual = true;
         public Color background, normal, initial, subMachine, entry, exit, any;
 
+        [System.NonSerialized] private string snapshot;
+
         private void OnEnable()
         {
             if (normal == default && initial == default) ResetColors();
+            snapshot = EditorJsonUtility.ToJson(this);
+            Undo.undoRedoPerformed += RefreshAfterUndo;
+        }
+
+        private void OnDisable() => Undo.undoRedoPerformed -= RefreshAfterUndo;
+
+        private void RefreshAfterUndo()
+        {
+            if (snapshot != EditorJsonUtility.ToJson(this)) Persist();
         }
 
         private void ResetColors()
@@ -58,6 +69,8 @@ namespace VRCLearn.AnimationDecorator.Editor
 
         internal void Restore()
         {
+            Undo.IncrementCurrentGroup();
+            Undo.RecordObject(this, SettingsLocalization.Text("Restore Default Settings"));
             // Reset only this package's preferences, leaving node data and language intact.
             showParameterTypes = revealParameters = revealLayers = renameLayer = fullWeight = true;
             layerClipboard = keepConditionMode = showMotion = showWD = showTime = showSpeed = true;
@@ -79,6 +92,7 @@ namespace VRCLearn.AnimationDecorator.Editor
         {
             Directory.CreateDirectory(Path.GetDirectoryName(GetFilePath()));
             Save(true);
+            snapshot = EditorJsonUtility.ToJson(this);
             AnimatorParameterTypes.Refresh();
             AnimatorSurface.Repaint();
         }

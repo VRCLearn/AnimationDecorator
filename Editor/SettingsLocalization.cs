@@ -27,7 +27,7 @@ namespace VRCLearn.AnimationDecorator.Editor
         private static readonly Dictionary<string, string[]> Translations = new Dictionary<string, string[]>
         {
             { "Alt + Click", new[] { "Alt + クリック", "Alt + 클릭", "Alt + 按一下", "Alt + 单击" } },
-            { "Restore the default Animator settings?", new[] { "Animator の設定を既定値に戻しますか？", "Animator 기본 설정을 복원할까요?", "要恢復 Animator 的預設設定嗎？", "要恢复 Animator 的默认设置吗？" } },
+            { "Restore the default settings for {0}? Your data, language and other tools’ settings will be kept.", new[] { "{0} の設定を既定に戻しますか？データ、言語、他のツールの設定は保持されます。", "{0} 설정을 기본값으로 복원할까요? 데이터, 언어 및 다른 도구의 설정은 유지됩니다.", "要恢復 {0} 的預設設定嗎？將保留個人資料、語言和其他工具的設定。", "要恢复 {0} 的默认设置吗？将保留个人数据、语言和其他工具的设置。" } },
             { "Language", new[] { "言語", "언어", "語言", "语言" } },
             { "Restore Defaults", new[] { "既定に戻す", "기본값 복원", "恢復預設", "恢复默认" } },
             { "No settings to reset", new[] { "リセットできる設定はありません", "초기화할 설정이 없습니다", "沒有可重設的設定", "暂无可重置的设置" } },
