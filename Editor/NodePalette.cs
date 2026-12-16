@@ -214,11 +214,6 @@ namespace VRCLearn.AnimationDecorator.Editor
         private void Apply(Color? tint)
         {
             AnimationData.instance.Set(key, tint);
-            if (tint.HasValue)
-            {
-                Undo.RecordObject(SharedPalette.Owner, Text("Node Colors"));
-                SharedPalette.SaveChanges(tint.Value);
-            }
             Close();
             GUIUtility.ExitGUI();
         }

@@ -55,7 +55,12 @@ namespace VRCLearn.AnimationDecorator.Editor
 
         internal void Set(string key, Color? value)
         {
-            Undo.RegisterCompleteObjectUndo(this, Text("Node Colors"));
+            Undo.IncrementCurrentGroup();
+            string label = Text("Node Colors");
+            SharedPalette.Remember(value, label);
+            bool colored = lookup.TryGetValue(key, out var previous);
+            if (colored == value.HasValue && (!colored || previous.Equals(value.Value))) return;
+            Undo.RegisterCompleteObjectUndo(this, label);
             colors.RemoveAll(c => c.key == key);
             if (value.HasValue) colors.Add(new Tint { key = key, color = value.Value });
             Rebuild();

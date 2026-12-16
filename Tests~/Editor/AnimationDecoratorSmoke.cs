@@ -50,6 +50,24 @@ namespace VRCLearn.AnimationDecorator.Tests
                 EditorJsonUtility.FromJsonOverwrite(original, prefs);
                 type.GetMethod("Persist", instance).Invoke(prefs, null);
             }
+            var tints = home.Assembly.GetType("VRCLearn.AnimationDecorator.Editor.AnimationData", true);
+            var data = (UnityEngine.Object)tints.GetProperty("instance", flags | BindingFlags.FlattenHierarchy).GetValue(null);
+            var shared = home.Assembly.GetType("VRCLearn.AnimationDecorator.Editor.SharedPalette", true);
+            var recent = shared.GetProperty("LastColor", flags);
+            string State() => EditorJsonUtility.ToJson(data) + recent.GetValue(null);
+            string before = State();
+            string key = Guid.NewGuid().ToString("N");
+            Color tint = new Color32(222, 104, 111, 255);
+            tints.GetMethod("Set", instance).Invoke(data, new object[] { key, tint });
+            string after = State();
+            if (before == after || (Color)recent.GetValue(null) != tint)
+                throw new InvalidOperationException("Node tint must update the shared recent color.");
+            tints.GetMethod("Set", instance).Invoke(data, new object[] { key, tint });
+            Undo.PerformUndo();
+            if (State() != before) throw new InvalidOperationException("Undo did not restore tint and recent color.");
+            Undo.PerformRedo();
+            if (State() != after) throw new InvalidOperationException("Redo did not restore tint and recent color.");
+            Undo.PerformUndo();
             Debug.Log("AnimationDecorator settings and logo verified.");
         }
     }

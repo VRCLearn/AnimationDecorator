@@ -77,7 +77,7 @@ The custom grid is enabled by default. Turn off **Canvas → Custom Grid** to us
 
 Display preferences are stored in `UserSettings/UnityDecorator/AnimationDecorator.Settings.asset`.
 
-Individual colors are stored in `UserSettings/UnityDecorator/AnimationDecorator.Data.asset`. The shared swatches and recent color use `UserSettings/UnityDecorator/UnityDecorator.Palette.json`. Restoring preferences leaves personal colors, the shared palette and the series language intact. Display options do not write to controller assets.
+Individual colors are stored in `UserSettings/UnityDecorator/AnimationDecorator.Data.asset`. Undo and Redo restore a node color and its recent color together. Swatches and the last selected color are shared with HierarchyDecorator and ProjectDecorator in `UserSettings/UnityDecorator/UnityDecorator.Palette.json`. Restoring preferences leaves personal colors, the shared palette and the series language intact. Display options do not write to controller assets.
 
 ## UnityDecorator Suite
 
