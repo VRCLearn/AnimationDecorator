@@ -35,7 +35,11 @@
             "description": "Unity Animator에서 파라미터 유형과 상태 라벨을 표시하고 레이어를 편집하며 노드 색상과 그리드를 맞춤 설정할 수 있습니다."
         }
     },
-    "bannerUrl": "vrclearn-banner.png",
-    "bannerDarkUrl": "vrclearn-banner-dark.png",
-    "faviconUrl": "https://vrclearn.github.io/Template-VPM-Listing/assets/favicon.png"
+    "theme": {
+        "color": "#E87575",
+        "variant": "tonal-spot"
+    },
+    "bannerUrl": "unitydecorator-banner.png",
+    "bannerDarkUrl": "unitydecorator-banner-dark.png",
+    "faviconUrl": "favicon.png"
 }
