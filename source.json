@@ -12,15 +12,6 @@
         "url": "https://github.com/VRCLearn/AnimationDecorator",
         "text": "Source and documentation"
     },
-    "repository": "VRCLearn/AnimationDecorator",
-    "packages": {
-        "com.vrclearn.animationdecorator": "VRCLearn/AnimationDecorator",
-        "com.vrclearn.vrcicons": "VRCLearn/VRCIcons"
-    },
-    "githubRepos": [
-        "VRCLearn/AnimationDecorator",
-        "VRCLearn/VRCIcons"
-    ],
     "localizations": {
         "zh-CN": {
             "description": "在 Unity Animator 中显示参数类型和状态标识，编辑图层，自定义节点颜色和网格。"
@@ -39,7 +30,24 @@
         "color": "#E87575",
         "variant": "tonal-spot"
     },
-    "bannerUrl": "unitydecorator-banner.png",
-    "bannerDarkUrl": "unitydecorator-banner-dark.png",
-    "faviconUrl": "favicon.png"
+    "bannerUrl": "website/banner.png",
+    "bannerDarkUrl": "website/banner-dark.png",
+    "faviconUrl": "website/favicon.png",
+    "stableOnly": true,
+    "githubRepos": [
+        {
+            "repo": "VRCLearn/AnimationDecorator",
+            "packages": [
+                "com.vrclearn.animationdecorator"
+            ]
+        }
+    ],
+    "vpmRepos": [
+        {
+            "url": "https://vrclearn.github.io/VRCIcons/index.json",
+            "packages": [
+                "com.vrclearn.vrcicons"
+            ]
+        }
+    ]
 }
