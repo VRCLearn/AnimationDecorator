@@ -4,7 +4,7 @@
 
 [![Latest release](https://img.shields.io/github/v/release/VRCLearn/AnimationDecorator?color=e87575)](https://github.com/VRCLearn/AnimationDecorator/releases/latest)
 ![Unity 2022.3 or newer](https://img.shields.io/badge/Unity-2022.3%2B-555555)
-[![MIT or Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-555555)](LICENSE.md)
+[![MIT or Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-555555)](#license)
 [![Install via VPM](https://img.shields.io/badge/VPM-Install-e87575)](https://vrclearn.github.io/AnimationDecorator/)
 
 Enhance the Unity Animator with parameter types, layer editing, state labels, node colors and grid controls.
@@ -97,4 +97,4 @@ Individual colors are stored in `UserSettings/UnityDecorator/AnimationDecorator.
 
 ## License
 
-Choose [MIT](LICENSE-MIT.md) or [Apache-2.0](LICENSE-APACHE.md). See [LICENSE.md](LICENSE.md) for the license declaration and [NOTICE.md](NOTICE.md) for the scope of the grant.
+Choose [MIT](LICENSE-MIT.md) or [Apache-2.0](LICENSE-APACHE.md) (`MIT OR Apache-2.0`). See [NOTICE.md](NOTICE.md) for the scope of the grant.
