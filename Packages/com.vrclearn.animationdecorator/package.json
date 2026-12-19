@@ -41,7 +41,6 @@
     "bugs": {
         "url": "https://github.com/VRCLearn/AnimationDecorator/issues"
     },
-    "licensesUrl": "https://github.com/VRCLearn/AnimationDecorator/blob/main/README.md#license",
     "dependencies": {},
     "vpmDependencies": {
         "com.vrclearn.vrcicons": ">=1.0.0"
