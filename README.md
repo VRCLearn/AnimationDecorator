@@ -1,33 +1,46 @@
-# AnimationDecorator
+<p align="center">
+  <a href="https://github.com/VRCLearn/UnityDecorator"><img src="Packages/com.vrclearn.animationdecorator/Documentation~/UnityDecorator.svg" width="84" alt="UnityDecorator"></a>
+</p>
 
-<a href="https://github.com/VRCLearn/UnityDecorator"><img src="https://raw.githubusercontent.com/VRCLearn/AnimationDecorator/main/Packages/com.vrclearn.animationdecorator/Documentation~/UnityDecorator.svg" align="right" width="84" height="60" alt="UnityDecorator"></a>
+<p align="center">
+  <strong>English</strong> &nbsp; · &nbsp; <a href="Documentation~/README.ja.md">日本語</a> &nbsp; · &nbsp; <a href="Documentation~/README.ko.md">한국어</a> &nbsp; · &nbsp; <a href="Documentation~/README.zh-CN.md">简体中文</a> &nbsp; · &nbsp; <a href="Documentation~/README.zh-TW.md">繁體中文</a>
+</p>
 
-[![Latest release](https://img.shields.io/github/v/release/VRCLearn/AnimationDecorator?color=e87575)](https://github.com/VRCLearn/AnimationDecorator/releases/latest)
-![Unity 2022.3 or newer](https://img.shields.io/badge/Unity-2022.3%2B-555555)
-[![MIT or Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-555555)](#license)
-[![Install via VPM](https://img.shields.io/badge/VPM-Install-e87575)](https://vrclearn.github.io/AnimationDecorator/)
+<h1 align="center"><img src="Documentation~/overview.svg" width="100%" alt="AnimationDecorator · Parameter types and state labels. Node colors and grid snapping."></h1>
 
-Enhance the Unity Animator with parameter types, layer editing, state labels, node colors and grid controls.
+<p align="center">
+  <a href="#install-via-git"><img src="Documentation~/upm.svg" alt="Install via Git"></a>
+  <a href="https://github.com/VRCLearn/AnimationDecorator/releases/latest"><img src="Documentation~/download.svg" alt="Download .unitypackage"></a>
+  <a href="https://vrclearn.github.io/AnimationDecorator/"><img src="Documentation~/vpm.svg" alt="Install with VPM"></a>
+</p>
+
+<p align="center">Unity 2022.3+ &nbsp; · &nbsp; Editor only &nbsp; · &nbsp; <a href="#installation">Installation</a> &nbsp; · &nbsp; <a href="#usage">User guide</a></p>
 
 ## Features
 
-- Read parameter types and state details directly in the Animator.
-- Copy layers between controllers and preserve compatible transition conditions.
-- Customize node colors, grid spacing and snapping.
+### Parameter types
 
-## Requirements
+Open **Parameters** to see Float, Int, Bool or Trigger beside each value. Labels follow search results and hide when space is tight.
 
-Unity **2022.3 or newer**. AnimationDecorator runs only in the Unity Editor. Install one copy per project.
+<p align="center"><img src="Documentation~/parameters.svg" alt="Parameter types"></p>
+
+### State labels
+
+Read the motion name, clip or blend tree icon and loop status on each state. Hold **Alt** to reveal hidden labels.
+
+<p align="center"><img src="Documentation~/states.svg" alt="State labels"></p>
+
+### Node colors
+
+**Alt-click a node** to open its palette. Hover to preview, then click a swatch to apply it. The reset tile restores the category color.
+
+<p align="center"><img src="Documentation~/colors.svg" alt="Node colors"></p>
 
 ## Installation
 
-### VPM
+Requires **Unity 2022.3 or newer**. Install once per project. The tools run only in the Editor.
 
-Open the [VPM repository](https://vrclearn.github.io/AnimationDecorator/), add it to VCC or ALCOMD3, then install **AnimationDecorator**. To add the repository manually, use `https://vrclearn.github.io/AnimationDecorator/index.json`.
-
-VPM also installs [VRCIcons](https://github.com/VRCLearn/VRCIcons) 1.0.0 or later.
-
-### Unity Package Manager
+### Install via Git
 
 In Package Manager, choose **Add package from git URL** and enter the URL below. Append `#` and a [release tag](https://github.com/VRCLearn/AnimationDecorator/releases) to pin a version.
 
@@ -37,27 +50,45 @@ https://github.com/VRCLearn/AnimationDecorator.git?path=/Packages/com.vrclearn.a
 
 For a local checkout, choose **Add package from disk** and select `Packages/com.vrclearn.animationdecorator/package.json`.
 
-### UnityPackage
+### VPM & UnityPackage
+
+**Using VCC or ALCOMD3?** [Add the VPM repository](https://vrclearn.github.io/AnimationDecorator/), then install **AnimationDecorator** in your project. VPM includes [VRCIcons](https://github.com/VRCLearn/VRCIcons) 1.0.0 or later.
+
+<details>
+<summary><strong>Manual VPM repository URL</strong></summary>
+
+Copy this URL into your package manager.
+
+```text
+https://vrclearn.github.io/AnimationDecorator/index.json
+```
+
+</details>
+
+<details>
+<summary><strong>UnityPackage · direct download</strong></summary>
 
 Download the `.unitypackage` from the [latest release](https://github.com/VRCLearn/AnimationDecorator/releases/latest) and import it into Unity. The files appear under `Assets/VRCLearn/AnimationDecorator`.
 
+</details>
+
 **UPM and UnityPackage** do not install VPM dependencies. This tool works independently of the other Decorator packages and VRCIcons.
-
-## Getting Started
-
-Open **Tools → UnityDecorator → AnimationDecorator → Settings** or select **UnityDecorator → AnimationDecorator** in Preferences.
-
-Open an Animator Controller and Alt-click a state to try a node color.
 
 ## Usage
 
-### Animator parameters
+Open **Tools → UnityDecorator → AnimationDecorator → Settings** or select **UnityDecorator → AnimationDecorator** in Preferences.
+
+<details>
+<summary><strong>Animator parameters</strong></summary>
 
 The **Parameters** tab shows Float, Int, Bool or Trigger in the unused space before each value control. Labels hide while renaming or when the name needs the space. Names and controls keep their native positions. The labels follow filtered results and do not modify the Animator Controller.
 
 **Animator → Show Parameter Types** is enabled by default in AnimationDecorator preferences. Turn it off to restore the native layout.
 
-### Layers and conditions
+</details>
+
+<details>
+<summary><strong>Layers and conditions</strong></summary>
 
 Click a layer row first. F2 starts Unity’s rename field. Ctrl+C copies the selected layer, Ctrl+V appends it to the current controller, and Ctrl+D creates a duplicate. On macOS use Command for the clipboard shortcuts. Use F2 without modifiers. Adding Shift or Alt leaves shortcuts to Unity. Switch controllers between copy and paste to transfer a layer. The clipboard refers to the source layer until you paste. Keep it available and do not rename it before pasting.
 
@@ -65,15 +96,24 @@ Layer copies own their state machines, states, transitions, behaviours and blend
 
 The Animator + button sets new layer weights to 1 by default. The list reveals new parameters and layers as well as edited layers. Changing a condition parameter keeps its comparison mode if the new type supports it. Each of these actions has a separate preference.
 
-### State labels
+</details>
+
+<details>
+<summary><strong>State labels</strong></summary>
 
 Each state shows its name above its motion. The icon identifies a clip or blend tree and a loop icon follows looping clips. Unassigned motions read None. WD (Write Defaults), B (behaviour), S (speed parameter) and M (motion time parameter) are dimmed when inactive. Hold Alt to reveal applicable labels that are turned off in preferences.
 
-### Canvas
+</details>
+
+<details>
+<summary><strong>Canvas</strong></summary>
 
 The custom grid is enabled by default. Turn off **Canvas → Custom Grid** to use the native Unity grid. In **Canvas**, customize the background, major and minor lines, node text, selection outline and node fills by category. Each major interval is divided into equal snap steps. Dragging snaps to the grid by default. Hold Ctrl to invert the current snapping preference. Press and release Alt + left click on the same node to open the palette. Dragging or adding Shift, Ctrl or Cmd cancels the gesture. Hover over a swatch to preview it, click to apply, or use the reset tile to return to the category color. Use + to add a shared swatch, then click it to apply. Right-click a custom swatch to remove it without changing existing node, folder or object colors.
 
-## Preferences and Data
+</details>
+
+<details>
+<summary><strong>Preferences and Data</strong></summary>
 
 Display preferences are stored in `UserSettings/UnityDecorator/AnimationDecorator.Settings.asset`.
 
@@ -83,17 +123,11 @@ Individual colors are stored in `UserSettings/UnityDecorator/AnimationDecorator.
 >
 > HierarchyDecorator 2.2.0, ProjectDecorator 1.2.0 and AnimationDecorator 1.0.0 record the entire palette in Undo. Undoing one of those older steps can also remove swatches or icons added afterward by an updated tool. For predictable Undo behavior, update all installed tools that share the palette before editing it.
 
+</details>
+
 ## UnityDecorator Suite
 
-| Package | Purpose |
-| --- | --- |
-| [UnityDecorator](https://github.com/VRCLearn/UnityDecorator) | Suite installation, shared preferences and Scene view MSAA |
-| **[AnimationDecorator](https://github.com/VRCLearn/AnimationDecorator)** | Animator layers, state labels and node colors |
-| [HierarchyDecorator](https://github.com/VRCLearn/HierarchyDecorator) | Hierarchy controls, bookmarks and tree guides |
-| [InspectorDecorator](https://github.com/VRCLearn/InspectorDecorator) | Component tools, bookmarks and Play Mode edits |
-| [ProjectDecorator](https://github.com/VRCLearn/ProjectDecorator) | Folder colors, icons and navigation |
-
-[VRCIcons](https://github.com/VRCLearn/VRCIcons) is a companion icon library for VRChat and Modular Avatar.
+[**UnityDecorator**](https://github.com/VRCLearn/UnityDecorator) · [ProjectDecorator](https://github.com/VRCLearn/ProjectDecorator) · [InspectorDecorator](https://github.com/VRCLearn/InspectorDecorator) · [HierarchyDecorator](https://github.com/VRCLearn/HierarchyDecorator) · [VRCIcons](https://github.com/VRCLearn/VRCIcons)
 
 ## License
 
