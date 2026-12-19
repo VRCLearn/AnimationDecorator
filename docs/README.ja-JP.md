@@ -3,15 +3,15 @@
 </p>
 
 <p align="center">
-  <a href="../README.md">English</a> &nbsp; · &nbsp; <strong>日本語</strong> &nbsp; · &nbsp; <a href="README.ko.md">한국어</a> &nbsp; · &nbsp; <a href="README.zh-CN.md">简体中文</a> &nbsp; · &nbsp; <a href="README.zh-TW.md">繁體中文</a>
+  <a href="../README.md">English</a> &nbsp; · &nbsp; <strong>日本語</strong> &nbsp; · &nbsp; <a href="README.ko-KR.md">한국어</a> &nbsp; · &nbsp; <a href="README.zh-CN.md">简体中文</a> &nbsp; · &nbsp; <a href="README.zh-TW.md">繁體中文</a>
 </p>
 
-<h1 align="center"><img src="ja/overview.svg" width="100%" alt="AnimationDecorator · パラメーターの型とステートのラベル。 ノードの色分けとグリッドスナップ。"></h1>
+<h1 align="center"><img src="assets/demos/ja-JP/overview.svg" width="100%" alt="AnimationDecorator · パラメーターの型とステートのラベル。 ノードの色分けとグリッドスナップ。"></h1>
 
 <p align="center">
-  <a href="#install-via-git"><img src="ja/upm.svg" alt="Git でインストール"></a>
-  <a href="https://github.com/VRCLearn/AnimationDecorator/releases/latest"><img src="ja/download.svg" alt=".unitypackage をダウンロード"></a>
-  <a href="https://vrclearn.github.io/AnimationDecorator/"><img src="ja/vpm.svg" alt="VPM でインストール"></a>
+  <a href="#install-via-git"><img src="assets/buttons/ja-JP/upm.svg" alt="Git でインストール"></a>
+  <a href="https://github.com/VRCLearn/AnimationDecorator/releases/latest"><img src="assets/buttons/ja-JP/download.svg" alt=".unitypackage をダウンロード"></a>
+  <a href="https://vrclearn.github.io/AnimationDecorator/"><img src="assets/buttons/ja-JP/vpm.svg" alt="VPM でインストール"></a>
 </p>
 
 <p align="center">Unity 2022.3+ &nbsp; · &nbsp; エディター専用 &nbsp; · &nbsp; <a href="#installation">インストール</a> &nbsp; · &nbsp; <a href="#usage">使い方</a></p>
@@ -22,19 +22,19 @@
 
 **Parameters** を開くと値の横に Float、Int、Bool、Trigger が表示されます。検索結果に追従し、幅が足りないときは自動で隠れます。
 
-<p align="center"><img src="ja/parameters.svg" alt="パラメーターの型"></p>
+<p align="center"><img src="assets/demos/ja-JP/parameters.svg" alt="パラメーターの型"></p>
 
 ### ステートのラベル
 
 モーション名、クリップとブレンドツリーの区別、ループの有無をステート上で確認できます。**Alt** を押している間は非表示のラベルも確認できます。
 
-<p align="center"><img src="ja/states.svg" alt="ステートのラベル"></p>
+<p align="center"><img src="assets/demos/ja-JP/states.svg" alt="ステートのラベル"></p>
 
 ### ノードの色
 
 **ノードを Alt＋クリック** してパレットを開きます。色にカーソルを合わせて確認し、クリックで適用します。リセットするとカテゴリーの色に戻ります。
 
-<p align="center"><img src="ja/colors.svg" alt="ノードの色"></p>
+<p align="center"><img src="assets/demos/ja-JP/colors.svg" alt="ノードの色"></p>
 
 <a id="installation" name="installation"></a>
 
