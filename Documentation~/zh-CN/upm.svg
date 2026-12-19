@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="154" height="48" viewBox="0 0 154 48" lang="zh-CN">
   <title>通过 Git 安装</title>
   <style>
-    rect { fill:#9b3446;  }
+    rect { fill:#904a49;  }
     path { stroke:#ffffff }
     text { fill:#ffffff }
     @media (prefers-color-scheme: dark) {
-      rect { fill:#ffb2b3;  }
-      path { stroke:#4a0719 }
-      text { fill:#4a0719 }
+      rect { fill:#ffb3b1;  }
+      path { stroke:#571d1f }
+      text { fill:#571d1f }
     }
   </style>
   <rect x="2" y="4" width="150" height="40" rx="20"/>
