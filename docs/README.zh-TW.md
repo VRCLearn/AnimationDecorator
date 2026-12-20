@@ -9,9 +9,9 @@
 <h1 align="center"><img src="assets/demos/zh-TW/overview.svg" width="100%" alt="AnimationDecorator · 參數類型與狀態標籤。 節點配色與網格吸附。"></h1>
 
 <p align="center">
-  <a href="#install-via-git"><img src="assets/buttons/zh-TW/upm.svg" alt="透過 Git 安裝"></a>
-  <a href="https://github.com/VRCLearn/AnimationDecorator/releases/latest"><img src="assets/buttons/zh-TW/download.svg" alt="下載 .unitypackage"></a>
   <a href="https://vrclearn.github.io/AnimationDecorator/"><img src="assets/buttons/zh-TW/vpm.svg" alt="透過 VPM 安裝"></a>
+  <a href="https://github.com/VRCLearn/AnimationDecorator/releases/latest"><img src="assets/buttons/zh-TW/download.svg" alt="下載 .unitypackage"></a>
+  <a href="#install-via-git"><img src="assets/buttons/zh-TW/upm.svg" alt="透過 Git 安裝"></a>
 </p>
 
 <p align="center">Unity 2022.3+ &nbsp; · &nbsp; 僅限編輯器 &nbsp; · &nbsp; <a href="#installation">安裝</a> &nbsp; · &nbsp; <a href="#usage">使用指南</a></p>
